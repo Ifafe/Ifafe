@@ -1,35 +1,93 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
     <!-- Primary Meta Tags -->
-    <title>Domingos Manuel Ifafe — Full Stack & Mobile Developer</title>
-    <meta name="title" content="Domingos Manuel Ifafe — Full Stack & Mobile Developer" />
-    <meta name="description" content="Desenvolvedor Full Stack especializado em Java/Spring, Node.js, React e Flutter. Criador de sistemas robustos, apps mobile e plataformas SaaS. Baseado em Angola." />
+    <title>Domingos Ifafe — Full Stack &amp; Mobile Engineer</title>
+    <meta name="title" content="Domingos Ifafe — Full Stack & Mobile Engineer" />
+    <meta
+      name="description"
+      content="Engenheiro de software focado em Java/Spring, Node.js, React/Next.js e Flutter. Construindo sistemas web, SaaS e apps mobile entre Portugal e Angola."
+    />
     <meta name="author" content="Domingos Manuel Ifafe" />
-    <meta name="keywords" content="Domingos Ifafe, Full Stack Developer, Java, Spring Boot, Flutter, React, Node.js, Angola, Mobile Developer" />
+    <meta
+      name="keywords"
+      content="Domingos Ifafe, Software Engineer, Full Stack Developer, Java, Spring Boot, Flutter, React, Next.js, Node.js, Portugal, Angola"
+    />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ifafe.vercel.app/" />
-    <meta property="og:title" content="Domingos Manuel Ifafe — Full Stack & Mobile Developer" />
-    <meta property="og:description" content="Desenvolvedor Full Stack especializado em Java/Spring, Node.js, React e Flutter. Criador de sistemas escaláveis e apps mobile." />
-    <meta property="og:image" content="https://ifafe.vercel.app/images/omuenho-preview.png" />
+    <meta property="og:url" content="https://www.dev-ifafe.me/" />
+    <meta property="og:title" content="Domingos Ifafe — Full Stack & Mobile Engineer" />
+    <meta
+      property="og:description"
+      content="Engenheiro de software focado em Java/Spring, Node.js, React/Next.js e Flutter."
+    />
+    <meta property="og:image" content="https://www.dev-ifafe.me/images/og-preview.jpg" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://ifafe.vercel.app/" />
-    <meta property="twitter:title" content="Domingos Manuel Ifafe — Full Stack & Mobile Developer" />
-    <meta property="twitter:description" content="Desenvolvedor Full Stack especializado em Java/Spring, Node.js, React e Flutter." />
-    <meta property="twitter:image" content="https://ifafe.vercel.app/images/omuenho-preview.png" />
+    <meta property="twitter:url" content="https://www.dev-ifafe.me/" />
+    <meta property="twitter:title" content="Domingos Ifafe — Full Stack & Mobile Engineer" />
+    <meta
+      property="twitter:description"
+      content="Engenheiro de software focado em Java/Spring, Node.js, React/Next.js e Flutter."
+    />
+    <meta property="twitter:image" content="https://www.dev-ifafe.me/images/og-preview.jpg" />
 
-    <!-- Canonical -->
-    <link rel="canonical" href="https://ifafe.vercel.app/" />
+    <link rel="canonical" href="https://www.dev-ifafe.me/" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Domingos Manuel Ifafe",
+        "alternateName": "Domingos Ifafe",
+        "jobTitle": "Full Stack & Mobile Engineer",
+        "url": "https://www.dev-ifafe.me/",
+        "email": "mailto:domingosifafe@gmail.com",
+        "sameAs": [
+          "https://github.com/Ifafe",
+          "https://www.linkedin.com/in/domingos-manuel-ifafe-88b9aa2b1"
+        ],
+        "knowsAbout": [
+          "Java",
+          "Spring Boot",
+          "Node.js",
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Flutter",
+          "PostgreSQL"
+        ]
+      }
+    </script>
   </head>
-  <body>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0c] dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

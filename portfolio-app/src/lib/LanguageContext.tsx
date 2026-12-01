@@ -1,52 +1,42 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import { dictionaries, type Locale } from './dictionaries';
-
-// Define the shape of the dictionary based on one of them (they must be identical in structure)
-type Dictionary = typeof dictionaries['pt'];
+import { dictionaries, type Dictionary, type Locale } from './dictionaries';
 
 interface LanguageContextType {
-      locale: Locale;
-      t: Dictionary;
-      toggleLanguage: () => void;
+  locale: Locale;
+  t: Dictionary;
+  toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-      const [locale, setLocale] = useState<Locale>('pt');
+  const [locale, setLocale] = useState<Locale>(() => {
+    if (typeof window === 'undefined') return 'pt';
+    const saved = localStorage.getItem('language');
+    return saved === 'en' ? 'en' : 'pt';
+  });
 
-      useEffect(() => {
-            const saved = localStorage.getItem('language') as Locale;
-            if (saved && (saved === 'pt' || saved === 'en')) {
-                  setLocale(saved);
-            }
-      }, []);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    localStorage.setItem('language', locale);
+  }, [locale]);
 
-      const toggleLanguage = () => {
-            setLocale((prev) => {
-                  const newLocale = prev === 'pt' ? 'en' : 'pt';
-                  localStorage.setItem('language', newLocale);
-                  return newLocale;
-            });
-      };
+  const toggleLanguage = () => {
+    setLocale((prev) => (prev === 'pt' ? 'en' : 'pt'));
+  };
 
-      const value = {
-            locale,
-            t: dictionaries[locale] as Dictionary, // Cast to generic Dictionary type to satisfy TS
-            toggleLanguage,
-      };
-
-      return (
-            <LanguageContext.Provider value={value}>
-                  {children}
-            </LanguageContext.Provider>
-      );
+  return (
+    <LanguageContext.Provider value={{ locale, t: dictionaries[locale], toggleLanguage }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
-      const context = useContext(LanguageContext);
-      if (context === undefined) {
-            throw new Error('useLanguage must be used within a LanguageProvider');
-      }
-      return context;
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
 }

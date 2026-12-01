@@ -1,176 +1,98 @@
-import { useLanguage } from '../lib/LanguageContext';
-import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Send } from 'lucide-react';
 import { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { useLanguage } from '../lib/LanguageContext';
 
-export function Contact() {
-	const { t, locale } = useLanguage();
-	const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-	const [sent, setSent] = useState(false);
+interface ContactProps {
+  onNotify: (message: string) => void;
+}
 
-	const handleSubmit = (e: React.FormEvent) => {
-		e.preventDefault();
-		// mailto fallback — works without a backend
-		const subject = encodeURIComponent(`Contacto do Portfolio — ${formData.name}`);
-		const body = encodeURIComponent(
-			`Nome: ${formData.name}\nEmail: ${formData.email}\n\nMensagem:\n${formData.message}`
-		);
-		window.open(`mailto:domingosifafe@gmail.com?subject=${subject}&body=${body}`);
-		setSent(true);
-		setTimeout(() => setSent(false), 4000);
-	};
+export function Contact({ onNotify }: ContactProps) {
+  const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
 
-	const socials = [
-		{
-			Icon: Mail,
-			label: 'Email',
-			sub: 'domingosifafe@gmail.com',
-			hint: locale === 'pt' ? 'Enviar e-mail' : 'Get in touch',
-			href: 'mailto:domingosifafe@gmail.com',
-			hoverBg: 'group-hover:bg-primary',
-		},
-		{
-			Icon: Linkedin,
-			label: 'LinkedIn',
-			sub: 'Domingos Ifafe',
-			hint: 'Connect',
-			href: 'https://www.linkedin.com/in/domingos-manuel-ifafe-88b9aa2b1',
-			hoverBg: 'group-hover:bg-[#0077b5]',
-		},
-		{
-			Icon: Github,
-			label: 'GitHub',
-			sub: 'github.com/ifafe',
-			hint: 'Follow',
-			href: 'https://github.com/ifafe',
-			hoverBg: 'group-hover:bg-white',
-		},
-	];
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(t.contact.email);
+      setCopied(true);
+      onNotify(`${t.contact.copied}: ${t.contact.email}`);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${t.contact.email}`;
+    }
+  };
 
-	return (
-		<section className="py-24 md:py-32 bg-dark/50 relative overflow-hidden" id="contact">
-			{/* Decorative Glow */}
-			<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-primary/10 rounded-full blur-[120px]" />
+  return (
+    <section id="contact" aria-label={t.sections.contact} className="scroll-mt-20 print:hidden">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">06</span>
+        <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+          {t.sections.contact}
+        </h3>
+      </div>
 
-			<div className="container mx-auto px-4 relative z-10">
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					className="text-center mb-16 md:mb-20"
-				>
-					<h2 className="text-3xl md:text-5xl font-black mb-4 text-white tracking-tight">
-						{t.contact.title}
-					</h2>
-					<div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full" />
-				</motion.div>
+      <h4 className="text-lg font-medium tracking-tight text-zinc-900 dark:text-zinc-100">
+        {t.contact.heading}
+      </h4>
+      <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {t.contact.description}
+      </p>
 
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-					{/* Left: Social Cards */}
-					<motion.div
-						initial={{ opacity: 0, x: -30 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						viewport={{ once: true }}
-						className="flex flex-col gap-4"
-					>
-						<p className="text-gray-400 text-sm md:text-base leading-relaxed mb-4">
-							{locale === 'pt'
-								? 'Estou disponível para novos projetos, colaborações ou apenas para trocar ideias. Escolha a forma que preferir:'
-								: "I'm available for new projects, collaborations, or just to exchange ideas. Choose your preferred way to reach me:"
-							}
-						</p>
-						{socials.map(({ Icon, label, sub, hint, href, hoverBg }) => (
-							<motion.a
-								key={label}
-								whileHover={{ x: 6 }}
-								href={href}
-								target={href.startsWith('mailto') ? undefined : '_blank'}
-								rel="noopener noreferrer"
-								className="glass-card p-5 rounded-2xl group border-white/5 hover:border-primary/20 flex items-center gap-5 transition-all"
-							>
-								<div className={`w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 ${hoverBg} group-hover:scale-110 transition-all`}>
-									<Icon className="w-5 h-5 text-white" />
-								</div>
-								<div className="min-w-0">
-									<span className="block font-bold text-white text-sm">{label}</span>
-									<span className="block text-xs text-gray-400 truncate">{sub}</span>
-								</div>
-								<span className="ml-auto text-[10px] text-gray-600 uppercase tracking-widest whitespace-nowrap">
-									{hint}
-								</span>
-							</motion.a>
-						))}
-					</motion.div>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${t.contact.email}`}
+          className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-zinc-100 dark:text-zinc-900 hover:opacity-90 transition-opacity"
+        >
+          <Mail size={14} />
+          <span>{t.contact.sendEmail}</span>
+        </a>
 
-					{/* Right: Contact Form */}
-					<motion.div
-						initial={{ opacity: 0, x: 30 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						viewport={{ once: true }}
-					>
-						<form onSubmit={handleSubmit} className="glass-card p-8 rounded-2xl border-white/5 flex flex-col gap-5">
-							<h3 className="text-white font-bold text-lg mb-1">
-								{locale === 'pt' ? 'Enviar mensagem' : 'Send a message'}
-							</h3>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 px-4 py-2.5 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+        >
+          {copied ? (
+            <>
+              <Check size={14} className="text-emerald-600 dark:text-emerald-400" />
+              <span className="text-emerald-700 dark:text-emerald-400">{t.contact.copied}</span>
+            </>
+          ) : (
+            <>
+              <Copy size={14} />
+              <span>{t.contact.email}</span>
+            </>
+          )}
+        </button>
+      </div>
 
-							<div className="flex flex-col gap-1">
-								<label className="text-[11px] font-bold uppercase tracking-widest text-gray-500">
-									{locale === 'pt' ? 'Nome' : 'Name'}
-								</label>
-								<input
-									required
-									type="text"
-									value={formData.name}
-									onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-									placeholder={locale === 'pt' ? 'O teu nome' : 'Your name'}
-									className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors"
-								/>
-							</div>
+      <div className="mt-6 flex items-center gap-5 text-xs text-zinc-500 dark:text-zinc-400">
+        <a
+          href="https://github.com/Ifafe"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        >
+          <span>GitHub</span>
+          <ArrowUpRight size={12} />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/domingos-manuel-ifafe-88b9aa2b1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        >
+          <span>LinkedIn</span>
+          <ArrowUpRight size={12} />
+        </a>
+      </div>
 
-							<div className="flex flex-col gap-1">
-								<label className="text-[11px] font-bold uppercase tracking-widest text-gray-500">Email</label>
-								<input
-									required
-									type="email"
-									value={formData.email}
-									onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-									placeholder={locale === 'pt' ? 'O teu email' : 'Your email'}
-									className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors"
-								/>
-							</div>
-
-							<div className="flex flex-col gap-1">
-								<label className="text-[11px] font-bold uppercase tracking-widest text-gray-500">
-									{locale === 'pt' ? 'Mensagem' : 'Message'}
-								</label>
-								<textarea
-									required
-									rows={4}
-									value={formData.message}
-									onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-									placeholder={locale === 'pt' ? 'Em que posso ajudar?' : 'How can I help you?'}
-									className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors resize-none"
-								/>
-							</div>
-
-							<motion.button
-								type="submit"
-								whileHover={{ scale: 1.02 }}
-								whileTap={{ scale: 0.97 }}
-								className="group relative overflow-hidden flex items-center justify-center gap-3 py-3.5 bg-white text-dark font-bold rounded-xl transition-all shadow-lg"
-							>
-								<div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
-								<Send size={16} className="relative z-10 group-hover:text-white transition-colors" />
-								<span className="relative z-10 group-hover:text-white transition-colors">
-									{sent
-										? (locale === 'pt' ? '✓ Enviado!' : '✓ Sent!')
-										: (locale === 'pt' ? 'Enviar mensagem' : 'Send message')}
-								</span>
-							</motion.button>
-						</form>
-					</motion.div>
-				</div>
-			</div>
-		</section>
-	);
+      {/* Colophon Footer */}
+      <footer className="mt-20 pt-8 border-t border-zinc-200/80 dark:border-zinc-800/80 text-xs text-zinc-500 dark:text-zinc-500 space-y-1">
+        <p>{t.footer.note}</p>
+        <p>
+          © {new Date().getFullYear()} Domingos Manuel Ifafe. {t.footer.rights}
+        </p>
+      </footer>
+    </section>
+  );
 }
