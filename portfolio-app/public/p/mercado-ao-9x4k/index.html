@@ -1281,6 +1281,7 @@
       }
     }
 
+<<<<<<< HEAD
     .bio-links a {
       color: var(--ink);
       text-decoration: underline;
@@ -1360,6 +1361,8 @@
       border-color: #F4F4F2;
     }
 
+=======
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
     /* Slide Index Drawer */
     .hud-counter-btn {
       background: transparent;
@@ -1657,9 +1660,15 @@
             </div>
 
             <div class="bio-links">
+<<<<<<< HEAD
               <div><span>Portfólio:</span> <a href="https://www.dev-ifafe.me" target="_blank" rel="noopener noreferrer">www.dev-ifafe.me</a></div>
               <div><span>GitHub:</span> <a href="https://github.com/Ifafe" target="_blank" rel="noopener noreferrer">github.com/Ifafe</a></div>
               <div><span>E-mail:</span> <a href="mailto:domingosifafe@gmail.com">domingosifafe@gmail.com</a></div>
+=======
+              <div><span>Portfólio:</span> www.dev-ifafe.me</div>
+              <div><span>GitHub:</span> github.com/Ifafe</div>
+              <div><span>E-mail:</span> domingosifafe@gmail.com</div>
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
             </div>
           </div>
         </div>
@@ -2205,7 +2214,10 @@
     <button id="prevBtn" title="Anterior (←)" aria-label="Slide anterior">←</button>
     <button class="hud-counter-btn" id="slideCounter" title="Índice de slides">01 / 11</button>
     <button id="nextBtn" title="Próximo (→)" aria-label="Próximo slide">→</button>
+<<<<<<< HEAD
     <button id="modeBtn" title="Alternar Leitura Contínua / Slides">Leitura</button>
+=======
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
     <button id="fsBtn" title="Ecrã inteiro (F)">Ecrã Inteiro</button>
     <button class="accent-btn" id="pdfBtn" title="Exportar PDF (Ctrl+P)">PDF</button>
   </div>
@@ -2226,7 +2238,10 @@
     const counter = document.getElementById('slideCounter');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
+<<<<<<< HEAD
     const modeBtn = document.getElementById('modeBtn');
+=======
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
     const progressBar = document.getElementById('progressBar');
     const drawer = document.getElementById('slideDrawer');
     const drawerList = document.getElementById('slideDrawerList');
@@ -2235,6 +2250,7 @@
 
     function pad(n) { return String(n).padStart(2, '0'); }
 
+<<<<<<< HEAD
     function applyMode(readMode) {
       isReadMode = readMode;
       document.body.classList.toggle('read-mode', isReadMode);
@@ -2249,6 +2265,8 @@
 
     modeBtn.addEventListener('click', () => applyMode(!isReadMode));
 
+=======
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
     // Inject data-label attributes on every table cell for clean stacked mobile cards
     document.querySelectorAll('table.ed-table').forEach((table) => {
       const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
@@ -2269,12 +2287,17 @@
       btn.className = 'slide-drawer-item';
       btn.innerHTML = `<span class="slide-drawer-num">${pad(idx + 1)}</span><span>${title}</span>`;
       btn.addEventListener('click', () => {
+<<<<<<< HEAD
         drawer.classList.remove('open');
         if (isReadMode) {
           slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           showSlide(idx);
         }
+=======
+        showSlide(idx);
+        drawer.classList.remove('open');
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
       });
       li.appendChild(btn);
       drawerList.appendChild(li);
@@ -2313,7 +2336,11 @@
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
+<<<<<<< HEAD
       if (isReadMode || drawer.classList.contains('open')) return;
+=======
+      if (drawer.classList.contains('open')) return;
+>>>>>>> 0c22162391e265c33cdf80564c65b59a8a1ff04d
       const dx = e.changedTouches[0].screenX - touchStartX;
       const dy = e.changedTouches[0].screenY - touchStartY;
       if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
