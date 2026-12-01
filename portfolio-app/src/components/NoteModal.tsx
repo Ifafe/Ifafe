@@ -51,7 +51,7 @@ export function NoteModal({ note, onClose, onSelectNote, onNotify }: NoteModalPr
     >
       <article
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111114] p-6 sm:p-8 shadow-2xl animate-modal-in"
+        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-300/80 dark:border-zinc-800 bg-[#F4F3EF] dark:bg-[#111114] p-6 sm:p-8 shadow-2xl animate-modal-in"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -100,16 +100,9 @@ export function NoteModal({ note, onClose, onSelectNote, onNotify }: NoteModalPr
           ))}
         </div>
 
-        <ul className="mt-6 flex flex-wrap gap-1.5">
-          {note.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-md bg-zinc-200/70 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-[11px] text-zinc-700 dark:text-zinc-300"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-6 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+          {note.tags.join(' · ')}
+        </p>
 
         <div className="mt-6 pt-5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
           <button

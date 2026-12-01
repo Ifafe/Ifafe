@@ -217,7 +217,7 @@ export function CommandPalette({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111114] shadow-2xl animate-modal-in"
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-zinc-300/80 dark:border-zinc-800 bg-[#F4F3EF] dark:bg-[#111114] shadow-2xl animate-modal-in"
       >
         <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 px-4 py-3">
           <Search size={15} className="text-zinc-400 shrink-0" />
@@ -247,7 +247,7 @@ export function CommandPalette({
 
               return (
                 <div key={key} className="mb-2 last:mb-0">
-                  <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+                  <div className="px-2.5 py-1.5 text-[11px] font-medium text-zinc-400 dark:text-zinc-500">
                     {label}
                   </div>
                   {groupItems.map((item) => {
@@ -271,7 +271,7 @@ export function CommandPalette({
                             size={14}
                             className={
                               isActive
-                                ? 'text-emerald-600 dark:text-emerald-400 shrink-0'
+                                ? 'text-[#1C1C1E] dark:text-[#F4F4F2] shrink-0'
                                 : 'text-zinc-400 dark:text-zinc-500 shrink-0'
                             }
                           />

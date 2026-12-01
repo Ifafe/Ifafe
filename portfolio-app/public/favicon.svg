@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#0a0a0c"/>
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" stroke="#27272a" stroke-width="1.5"/>
-  <text x="16" y="21" text-anchor="middle" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="-0.5">DI</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>d'ifafe — Hanko Stamp Icon</title>
+  <rect width="512" height="512" rx="64" fill="#B52326" />
+  <path
+    d="M228 76 V436 H76 V256 H436 M294 436 V76 H436"
+    stroke="#F7F6F3"
+    stroke-width="20"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    fill="none"
+  />
 </svg>

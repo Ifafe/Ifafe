@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none">
+  <title>d'ifafe — Wordmark (Light Background)</title>
+  <text
+    x="56"
+    y="104"
+    fill="#1C1C1E"
+    font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="82"
+    font-weight="300"
+    letter-spacing="4"
+  >d&#x2019;ifafe</text>
+
+  <!-- Vermilion Hanko Stamp (exact geometric dF grid) -->
+  <g transform="translate(468, 56)">
+    <rect width="54" height="54" rx="6" fill="#B52326" />
+    <path
+      d="M24 8 V46 H8 V27 H46 M31 46 V8 H46"
+      stroke="#F7F6F3"
+      stroke-width="2.2"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+      fill="none"
+    />
+  </g>
+</svg>

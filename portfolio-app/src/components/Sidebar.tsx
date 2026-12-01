@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Command, Copy, Github, Linkedin, Mail, MapPin, Moon, Sun } from 'lucide-react';
+import { Command, Copy, Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
 import { useTheme } from '../lib/ThemeContext';
+import { HankoStamp } from './HankoStamp';
 
 function getLisbonTime() {
   try {
@@ -48,25 +49,24 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
   return (
     <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between pt-14 pb-8 lg:py-20 print:static print:w-full print:py-0 print:pb-6 print:border-b print:border-zinc-300">
       <div>
-        {/* Location + Controls */}
-        <div className="flex items-center justify-between gap-4 mb-8 lg:mb-10 print:mb-3">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-            <MapPin size={13} className="text-emerald-600 dark:text-emerald-400 shrink-0 print:hidden" />
+        {/* Location + Quiet Controls */}
+        <div className="flex items-center justify-between gap-4 mb-10 print:mb-3">
+          <div className="font-mono text-xs text-zinc-500 dark:text-zinc-500">
             <span>{t.meta.location}</span>
             {time && (
-              <span className="hidden sm:inline tabular-nums text-zinc-400 dark:text-zinc-500 print:hidden">
-                · {time}
+              <span className="hidden sm:inline tabular-nums text-zinc-400 dark:text-zinc-600 print:hidden">
+                {' '}· {time}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 print:hidden">
+          <div className="flex items-center gap-1 print:hidden">
             <button
               type="button"
               onClick={onOpenCommandPalette}
               aria-label={t.controls.openCommandPalette}
               title="⌘K / Ctrl+K"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md font-mono text-[11px] font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#1C1C1E] dark:hover:text-[#F4F4F2] transition-colors"
             >
               <Command size={11} />
               <span>K</span>
@@ -75,7 +75,7 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
               type="button"
               onClick={toggleLanguage}
               aria-label={t.controls.toggleLanguage}
-              className="px-2.5 py-1 rounded-md font-mono text-[11px] font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              className="px-2 py-1 rounded-md font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#1C1C1E] dark:hover:text-[#F4F4F2] transition-colors"
             >
               {locale === 'pt' ? 'EN' : 'PT'}
             </button>
@@ -83,34 +83,43 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
               type="button"
               onClick={toggleTheme}
               aria-label={t.controls.toggleTheme}
-              className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              className="p-1.5 rounded-md text-zinc-500 dark:text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#1C1C1E] dark:hover:text-[#F4F4F2] transition-colors"
             >
               {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
             </button>
           </div>
         </div>
 
-        {/* Identity */}
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-zinc-900 dark:text-zinc-100">
-          <a href="#top" className="hover:opacity-90 transition-opacity">
-            {t.meta.name}
+        {/* Official d'ifafe Brand Lockup — The Signature Focal Point */}
+        <h1>
+          <a
+            href="#top"
+            aria-label={t.meta.name}
+            className="inline-flex items-center gap-3 group"
+          >
+            <span className="text-4xl sm:text-[42px] font-light tracking-[0.04em] leading-none text-[#1C1C1E] dark:text-[#F4F4F2]">
+              d&#x2019;ifafe
+            </span>
+            <HankoStamp size={24} className="translate-y-0.5 shrink-0" />
           </a>
         </h1>
-        <h2 className="mt-2.5 text-base sm:text-lg font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
+
+        <p className="mt-4 text-sm font-medium text-[#1C1C1E] dark:text-[#F4F4F2]">
+          Domingos Manuel Ifafe
+        </p>
+        <h2 className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
           {t.meta.role}
         </h2>
         <p className="mt-4 max-w-sm print:max-w-none text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           {t.meta.summary}
         </p>
 
-        {/* Subtle status line */}
-        <div className="mt-5 inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 print:hidden">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
-          <span>{t.meta.availability}</span>
-        </div>
+        <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-500 print:hidden">
+          {t.meta.availability}
+        </p>
 
-        {/* Desktop Vertical Section Navigation */}
-        <nav aria-label="In-page navigation" className="hidden lg:block mt-14 print:hidden">
+        {/* Quiet Sentence-Case Section Navigation */}
+        <nav aria-label="In-page navigation" className="hidden lg:block mt-12 print:hidden">
           <ul className="space-y-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -119,20 +128,20 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
                   <button
                     type="button"
                     onClick={() => scrollTo(item.id)}
-                    className="group flex items-center py-2 text-left"
+                    className="group flex items-center py-1.5 text-left"
                   >
                     <span
-                      className={`mr-4 h-px transition-all duration-200 ${
+                      className={`mr-3.5 h-px transition-all duration-150 ${
                         isActive
-                          ? 'w-12 bg-zinc-900 dark:bg-zinc-100'
-                          : 'w-6 bg-zinc-300 dark:bg-zinc-700 group-hover:w-10 group-hover:bg-zinc-600 dark:group-hover:bg-zinc-300'
+                          ? 'w-8 bg-[#1C1C1E] dark:bg-[#F4F4F2]'
+                          : 'w-4 bg-zinc-400/70 dark:bg-zinc-700 group-hover:w-6 group-hover:bg-zinc-600 dark:group-hover:bg-zinc-400'
                       }`}
                     />
                     <span
-                      className={`font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
+                      className={`text-sm transition-colors ${
                         isActive
-                          ? 'text-zinc-900 dark:text-zinc-100 font-medium'
-                          : 'text-zinc-500 dark:text-zinc-500 group-hover:text-zinc-800 dark:group-hover:text-zinc-200'
+                          ? 'text-[#1C1C1E] dark:text-[#F4F4F2] font-medium'
+                          : 'text-zinc-500 dark:text-zinc-500 group-hover:text-[#1C1C1E] dark:group-hover:text-zinc-300'
                       }`}
                     >
                       {item.label}
@@ -146,33 +155,33 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
       </div>
 
       {/* Social Links */}
-      <div className="mt-8 lg:mt-0 print:mt-4 flex items-center gap-5">
+      <div className="mt-8 lg:mt-0 print:mt-4 flex items-center gap-4">
         <a
           href="https://github.com/Ifafe"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors print:hidden"
+          className="text-zinc-500 hover:text-[#1C1C1E] dark:text-zinc-400 dark:hover:text-[#F4F4F2] transition-colors print:hidden"
         >
-          <Github size={19} />
+          <Github size={17} />
         </a>
         <a
           href="https://www.linkedin.com/in/domingos-manuel-ifafe-88b9aa2b1"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors print:hidden"
+          className="text-zinc-500 hover:text-[#1C1C1E] dark:text-zinc-400 dark:hover:text-[#F4F4F2] transition-colors print:hidden"
         >
-          <Linkedin size={19} />
+          <Linkedin size={17} />
         </a>
         <a
           href={`mailto:${t.contact.email}`}
           aria-label="Email"
-          className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors print:hidden"
+          className="text-zinc-500 hover:text-[#1C1C1E] dark:text-zinc-400 dark:hover:text-[#F4F4F2] transition-colors print:hidden"
         >
-          <Mail size={19} />
+          <Mail size={17} />
         </a>
-        <span className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800 print:hidden" />
+        <span className="h-3.5 w-px bg-zinc-300 dark:bg-zinc-800 print:hidden" />
         <button
           type="button"
           onClick={() => {
@@ -180,7 +189,7 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
             onNotify(`${t.contact.copied}: ${t.contact.email}`);
           }}
           title={t.contact.copyEmail}
-          className="group inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors truncate"
+          className="group inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 hover:text-[#1C1C1E] dark:text-zinc-400 dark:hover:text-[#F4F4F2] transition-colors truncate"
         >
           <span className="truncate">{t.contact.email}</span>
           <Copy

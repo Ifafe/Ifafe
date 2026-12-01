@@ -13,7 +13,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-emerald-500/60 ring-offset-2 ring-offset-zinc-50 dark:ring-offset-[#0a0a0c];
+    @apply outline-none ring-2 ring-[#B52326]/60 ring-offset-2 ring-offset-[#EAE8E3] dark:ring-offset-[#0E0E10];
   }
 }
 

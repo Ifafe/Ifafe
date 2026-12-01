@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>d'ifafe — Hanko Stamp Icon</title>
+  <rect width="512" height="512" rx="64" fill="#B52326" />
+  <path
+    d="M228 76 V436 H76 V256 H436 M294 436 V76 H436"
+    stroke="#F7F6F3"
+    stroke-width="20"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    fill="none"
+  />
+</svg>

@@ -34,7 +34,6 @@ function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
 
   const selectedProject = useMemo(
     () => t.projects.list.find((p) => p.id === selectedProjectId) ?? null,
@@ -80,7 +79,6 @@ function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2200);
   }, []);
 
-  // Active section tracking
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
 
@@ -102,7 +100,6 @@ function App() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -116,53 +113,24 @@ function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectProject, selectNote]);
 
-  // Zero-rerender spotlight position update via CSS variables
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = spotlightRef.current;
-    if (!el) return;
-    el.style.setProperty('--mouse-x', `${e.clientX}px`);
-    el.style.setProperty('--mouse-y', `${e.clientY}px`);
-    el.style.opacity = '1';
-  };
-
-  const handleMouseLeave = () => {
-    if (spotlightRef.current) {
-      spotlightRef.current.style.opacity = '0';
-    }
-  };
-
   return (
     <div
       id="top"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0c] dark:text-zinc-100"
+      className="min-h-screen bg-[#EAE8E3] text-[#1C1C1E] dark:bg-[#0E0E10] dark:text-[#F4F4F2]"
     >
-      {/* Skip to content link for keyboard accessibility */}
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-zinc-900 focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-zinc-100 dark:focus:bg-zinc-100 dark:focus:text-zinc-900"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#1C1C1E] focus:px-3 focus:py-2 focus:text-xs focus:text-[#F4F4F2] dark:focus:bg-[#F4F4F2] dark:focus:text-[#0E0E10]"
       >
         {locale === 'pt' ? 'Ir para o conteúdo' : 'Skip to content'}
       </a>
-
-      {/* Zero-rerender ultra-subtle cursor ambient light (dark desktop only) */}
-      <div
-        ref={spotlightRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 hidden dark:lg:block opacity-0 transition-opacity duration-300 print:hidden"
-        style={{
-          background:
-            'radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.028), transparent 80%)',
-        }}
-      />
 
       <MobileNav
         activeSection={activeSection}
         onOpenCommandPalette={() => setPaletteOpen(true)}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 lg:px-14 print:max-w-none print:px-0">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14 print:max-w-none print:px-0">
         <div className="lg:flex lg:justify-between lg:gap-16 print:block">
           <Sidebar
             activeSection={activeSection}
@@ -172,7 +140,7 @@ function App() {
 
           <main
             id="content"
-            className="pt-8 pb-20 lg:w-[56%] lg:py-20 space-y-24 lg:space-y-28 print:w-full print:py-6 print:space-y-8"
+            className="pt-8 pb-24 lg:w-[56%] lg:py-20 space-y-20 lg:space-y-24 print:w-full print:py-6 print:space-y-8"
           >
             <About />
             <Experience />
@@ -206,14 +174,13 @@ function App() {
         />
       )}
 
-      {/* Subtle feedback toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141418] px-3.5 py-2 font-mono text-xs text-zinc-800 dark:text-zinc-200 shadow-lg animate-modal-in print:hidden"
+          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-[#F4F3EF] dark:bg-[#161619] px-3.5 py-2 text-xs text-[#1C1C1E] dark:text-[#F4F4F2] shadow-md animate-modal-in print:hidden"
         >
-          <Check size={13} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <Check size={13} className="shrink-0" />
           <span>{toast}</span>
         </div>
       )}
