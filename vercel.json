@@ -3,6 +3,16 @@
   "outputDirectory": "portfolio-app/dist",
   "installCommand": "cd portfolio-app && npm install",
   "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/p/mercado-ao-9x4k",
+      "destination": "/p/mercado-ao-9x4k/index.html"
+    },
+    {
+      "source": "/p/mercado-ao-9x4k/",
+      "destination": "/p/mercado-ao-9x4k/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/p/(.*)",
