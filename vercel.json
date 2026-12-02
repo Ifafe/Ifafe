@@ -13,17 +13,23 @@
       "destination": "/p/mercado-ao-9x4k/index.html"
     },
     {
-      "source": "/p/aebsa-7m3q",
-      "destination": "/p/aebsa-7m3q/index.html"
+      "source": "/proposta-aebsa",
+      "destination": "/proposta-aebsa/index.html"
     },
     {
-      "source": "/p/aebsa-7m3q/",
-      "destination": "/p/aebsa-7m3q/index.html"
+      "source": "/proposta-aebsa/",
+      "destination": "/proposta-aebsa/index.html"
     }
   ],
   "headers": [
     {
       "source": "/p/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/proposta-aebsa(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]
