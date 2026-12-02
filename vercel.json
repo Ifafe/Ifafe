@@ -11,6 +11,14 @@
     {
       "source": "/p/mercado-ao-9x4k/",
       "destination": "/p/mercado-ao-9x4k/index.html"
+    },
+    {
+      "source": "/p/aebsa-7m3q",
+      "destination": "/p/aebsa-7m3q/index.html"
+    },
+    {
+      "source": "/p/aebsa-7m3q/",
+      "destination": "/p/aebsa-7m3q/index.html"
     }
   ],
   "headers": [

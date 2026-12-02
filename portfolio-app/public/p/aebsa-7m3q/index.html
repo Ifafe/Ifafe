@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Proposta Comercial — AEBSA | d’ifafe · LABS</title>
+  <link rel="icon" type="image/svg+xml" href="/p/aebsa-7m3q/assets/difafe-hanko-stamp.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #EAE8E3;
+      --paper: #F7F6F3;
+      --white: #FFFFFF;
+      --obsidian: #0E0E10;
+      --obsidian-soft: #16161A;
+      --charcoal: #1C1C1E;
+      --ink-body: #323236;
+      --muted: #626268;
+      --line: #D4D1C9;
+      --line-soft: #E2DFD8;
+      --line-dark: #26262B;
+      --ivory: #F4F4F2;
+      --ivory-muted: #A4A4AC;
+      --vermilion: #B52326;
+      --aebsa-green: #0E5A27;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #DCD9D2;
+      color: var(--charcoal);
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Official d'ifafe Brand Lockup — immune to CSS text-transform inheritance */
+    .difafe-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42em;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .difafe-word {
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      text-transform: none !important;
+      color: currentColor;
+    }
+
+    .difafe-hanko {
+      width: 0.72em;
+      height: 0.72em;
+      display: block;
+      flex-shrink: 0;
+      transform: translateY(0.03em);
+    }
+
+    .difafe-lockup.lg { font-size: 28px; }
+    .difafe-lockup.md { font-size: 20px; }
+    .difafe-lockup.sm { font-size: 17px; }
+
+    .subbrand-sep {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .subbrand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      padding-left: 14px;
+      border-left: 1px solid var(--line-dark);
+      line-height: 1;
+    }
+
+    /* Quiet Screen Action Bar */
+    .action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .action-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ivory-muted);
+    }
+
+    .action-bar-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #84848C;
+    }
+
+    .action-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-bar-ghost {
+      background-color: transparent;
+      color: var(--ivory);
+      border: 1px solid #34343C;
+      padding: 7px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-bar-ghost:hover {
+      border-color: var(--ivory);
+    }
+
+    .btn-print {
+      background-color: var(--ivory);
+      color: var(--obsidian);
+      border: 1px solid var(--ivory);
+      padding: 7px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background-color: transparent;
+      color: var(--ivory);
+    }
+
+    /* Main Document Sheet */
+    .document {
+      max-width: 960px;
+      margin: 32px auto 64px;
+      background-color: var(--stone);
+      border: 1px solid var(--line);
+    }
+
+    /* Typography Scale */
+    .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .section-index .dot {
+      width: 5px;
+      height: 5px;
+      background-color: var(--vermilion);
+      display: inline-block;
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-weight: 300;
+      font-size: 28px;
+      line-height: 1.24;
+      letter-spacing: -0.018em;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--charcoal);
+    }
+
+    p {
+      color: var(--ink-body);
+      margin-bottom: 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── COVER (OBSIDIAN) ── */
+    .cover {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: 64px 64px 56px;
+      min-height: 820px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .cover-doc-id {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #84848C;
+      line-height: 1.65;
+    }
+
+    .cover-body {
+      padding: 64px 0 48px;
+    }
+
+    .cover-eyebrow {
+      font-size: 13px;
+      color: var(--ivory-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--vermilion);
+      display: inline-block;
+    }
+
+    .cover h1 {
+      color: var(--ivory);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .cover-lead {
+      color: #B6B6BE;
+      font-size: 16px;
+      font-weight: 300;
+      max-width: 590px;
+      line-height: 1.7;
+    }
+
+    .cover-client {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cover-client-label {
+      font-size: 12px;
+      color: #84848C;
+      margin-bottom: 6px;
+    }
+
+    .cover-client-name {
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+
+    .cover-client-sub {
+      font-size: 13.5px;
+      color: var(--ivory-muted);
+    }
+
+    .client-logo-frame {
+      background-color: var(--white);
+      padding: 12px 18px;
+      flex-shrink: 0;
+    }
+
+    .client-logo-frame img {
+      height: 52px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .cover-footer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      color: #7E7E86;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 13.5px;
+      color: var(--ivory);
+      font-weight: 400;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 60px 64px;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--stone);
+    }
+
+    .section-paper {
+      background-color: var(--paper);
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-intro {
+      max-width: 680px;
+    }
+
+    .running-brand {
+      color: var(--charcoal);
+      opacity: 0.72;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    /* Hairline Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 36px;
+    }
+
+    .pillar {
+      padding-top: 18px;
+      border-top: 1px solid var(--charcoal);
+    }
+
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pillar h3 {
+      margin-bottom: 8px;
+    }
+
+    .pillar p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ── SIGNATURE VISUAL: EDITORIAL PORTAL BLUEPRINT ── */
+    .blueprint-wrap {
+      margin-top: 40px;
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 28px 32px;
+    }
+
+    .blueprint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line-soft);
+      gap: 16px;
+    }
+
+    .blueprint-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .blueprint-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .wf-desktop, .wf-mobile {
+      border: 1px solid var(--line);
+      background-color: var(--paper);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wf-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .wf-nav {
+      display: flex;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: var(--charcoal);
+    }
+
+    .wf-brand-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--aebsa-green);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+    }
+
+    .wf-brand-dot i {
+      width: 7px;
+      height: 7px;
+      background-color: var(--aebsa-green);
+      display: inline-block;
+    }
+
+    .wf-main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .wf-hero {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wf-tag {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--aebsa-green);
+      margin-bottom: 6px;
+    }
+
+    .wf-headline {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+
+    .wf-lines span {
+      display: block;
+      height: 5px;
+      background-color: var(--stone);
+      margin-bottom: 5px;
+    }
+
+    .wf-lines span:last-child {
+      width: 68%;
+      margin-bottom: 0;
+    }
+
+    .wf-side {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wf-item {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+    }
+
+    .wf-item-title {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 3px;
+    }
+
+    .wf-item-sub {
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .wf-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .wf-strip-box {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      font-size: 10px;
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .wf-strip-box small {
+      display: block;
+      font-weight: 400;
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .wf-mobile-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .wf-mobile-pill {
+      background-color: var(--aebsa-green);
+      color: var(--white);
+      font-size: 9.5px;
+      padding: 6px 10px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    /* ── STAGES ── */
+    .stages-list {
+      margin-top: 32px;
+      border-top: 1px solid var(--charcoal);
+    }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 64px 220px 1fr 104px;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .stage-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--vermilion);
+      font-weight: 500;
+      padding-top: 2px;
+    }
+
+    .stage-title {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--charcoal);
+    }
+
+    .stage-desc {
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+
+    .stage-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .table-wrap {
+      margin-top: 28px;
+      overflow-x: auto;
+      background-color: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+
+    thead th {
+      background-color: var(--paper);
+      font-weight: 500;
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--charcoal);
+    }
+
+    thead th.col-num, tbody td.col-num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    thead th.col-rec {
+      border-top: 3px solid var(--vermilion);
+      background-color: #F4F1EC;
+    }
+
+    tbody td.col-rec {
+      background-color: #FAF9F6;
+    }
+
+    .rec-note {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--vermilion);
+      margin-top: 3px;
+    }
+
+    .sub-note {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+      white-space: normal;
+    }
+
+    tr.total-row td {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-weight: 500;
+      border-bottom: none;
+    }
+
+    tr.total-row td.col-num {
+      font-size: 14px;
+    }
+
+    tr.support-row td {
+      background-color: var(--paper);
+      font-weight: 500;
+    }
+
+    /* ── DETAILED PROPOSALS ── */
+    .proposal-block {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      margin-top: 28px;
+      break-inside: avoid;
+    }
+
+    .proposal-block.recommended {
+      border-color: var(--charcoal);
+      border-top: 3px solid var(--vermilion);
+    }
+
+    .proposal-head {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      background-color: var(--paper);
+    }
+
+    .proposal-kicker {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .proposal-block.recommended .proposal-kicker {
+      color: var(--vermilion);
+      font-weight: 500;
+    }
+
+    .proposal-head h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .proposal-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .proposal-price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .price-total {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .price-support {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .proposal-body {
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 36px;
+    }
+
+    .proposal-col-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--vermilion);
+    }
+
+    .breakdown-list {
+      list-style: none;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13px;
+    }
+
+    .breakdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .b-name {
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .b-detail {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .b-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .support-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--charcoal);
+      font-size: 12.5px;
+      color: var(--ink-body);
+    }
+
+    .support-note strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .proposal-foot-action {
+      padding: 14px 32px;
+      border-top: 1px solid var(--line-soft);
+      background-color: var(--paper);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-select-plan {
+      background-color: transparent;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 7px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-select-plan:hover {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .proposal-block.recommended .btn-select-plan {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .proposal-block.recommended .btn-select-plan:hover {
+      background-color: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    /* ── TERMS ── */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 40px;
+      margin-top: 32px;
+    }
+
+    .term-item {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .term-item h3 {
+      margin-bottom: 10px;
+    }
+
+    .term-item p, .term-item li {
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+
+    /* ── SECTION 06: INTERACTIVE INQUÉRITO (SCREEN) ── */
+    .survey-section {
+      background-color: var(--paper);
+      padding: 60px 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .survey-form {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .survey-group-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+
+    .survey-group-hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    .option-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .opt-card {
+      position: relative;
+      display: block;
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .opt-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt-card:hover {
+      border-color: var(--charcoal);
+    }
+
+    .opt-card.selected {
+      border-color: var(--charcoal);
+      border-top: 3px solid var(--vermilion);
+      background-color: #FAF9F6;
+    }
+
+    .opt-card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .opt-card-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--charcoal);
+    }
+
+    .opt-card-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--charcoal);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .survey-summary {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .summary-left {
+      font-size: 13px;
+      color: var(--ivory-muted);
+    }
+
+    .summary-left strong {
+      color: var(--ivory);
+      font-weight: 500;
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+
+    .summary-right {
+      text-align: right;
+    }
+
+    .summary-total {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .summary-support {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ivory-muted);
+      margin-top: 2px;
+    }
+
+    .survey-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+      border: 1px solid var(--charcoal);
+      padding: 13px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--line);
+      padding: 12px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--charcoal);
+    }
+
+    .form-feedback {
+      font-size: 12.5px;
+      color: var(--vermilion);
+      min-height: 18px;
+    }
+
+    .form-feedback.ok {
+      color: var(--aebsa-green);
+    }
+
+    /* ── CLOSING & SIGNATURE (OBSIDIAN) ── */
+    .closing {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: 56px 64px;
+    }
+
+    .closing .section-index {
+      color: #8E8E96;
+    }
+
+    .closing h2 {
+      color: var(--ivory);
+    }
+
+    .closing p {
+      color: var(--ivory-muted);
+      max-width: 600px;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .sign-line {
+      height: 52px;
+      border-bottom: 1px solid #3C3C42;
+      margin-bottom: 12px;
+    }
+
+    .sign-party {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .sign-role {
+      font-size: 12.5px;
+      color: #8E8E96;
+      margin-top: 4px;
+    }
+
+    .sign-choice {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A4A4AC;
+      margin-top: 10px;
+    }
+
+    .closing-foot {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .closing-foot-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #7E7E86;
+    }
+
+    .closing-foot-brand {
+      color: var(--ivory);
+    }
+
+    /* ── PRINT / A4 PDF ── */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: var(--stone);
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .document {
+        margin: 0;
+        max-width: none;
+        border: none;
+      }
+
+      .cover {
+        min-height: 297mm;
+        page-break-after: always;
+      }
+
+      .section {
+        padding: 36px 44px;
+      }
+
+      .blueprint-wrap, .proposal-block, .term-item, .pillar, .closing {
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .cover, .section, .survey-section, .closing {
+        padding: 32px 24px;
+      }
+      .cover-footer, .pillars-grid, .wireframe-grid, .wf-main, .proposal-body, .terms-grid, .option-cards, .form-grid-2, .sign-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .stage-time, .summary-right {
+        text-align: left;
+      }
+      .cover-client, .proposal-head, .closing-foot {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .proposal-price-box {
+        text-align: left;
+      }
+      .action-bar-ref {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Action Bar -->
+  <div class="action-bar no-print">
+    <div class="action-bar-left">
+      <span class="difafe-lockup sm" style="color: #F4F4F2;">
+        <span class="difafe-word">d’ifafe</span>
+        <svg class="difafe-hanko" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <rect width="512" height="512" rx="64" fill="#B52326" />
+          <path d="M228 76 V436 H76 V256 H436 M294 436 V76 H436" stroke="#F7F6F3" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+        </svg>
+      </span>
+      <span class="action-bar-ref">DIF-LABS-2026-AEBSA-01</span>
+    </div>
+    <div class="action-bar-actions">
+      <a class="btn-bar-ghost" href="#inquerito">Responder à Proposta</a>
+      <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <main class="document">
+
+    <!-- PAGE 1: COVER -->
+    <header class="cover">
+      <div class="cover-top">
+        <div class="subbrand-sep">
+          <span class="difafe-lockup lg" style="color: #F4F4F2;" aria-label="d’ifafe">
+            <span class="difafe-word">d’ifafe</span>
+            <svg class="difafe-hanko" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+              <rect width="512" height="512" rx="64" fill="#B52326" />
+              <path d="M228 76 V436 H76 V256 H436 M294 436 V76 H436" stroke="#F7F6F3" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+            </svg>
+          </span>
+          <span class="subbrand-tag">LABS</span>
+        </div>
+        <div class="cover-doc-id">
+          Proposta Comercial<br />
+          DIF-LABS-2026-AEBSA-01
+        </div>
+      </div>
+
+      <div class="cover-body">
+        <div class="cover-eyebrow">Engenharia Digital &amp; Plataformas Editoriais</div>
+        <h1>Portal de Notícias &amp; Plataforma Institucional</h1>
+        <p class="cover-lead">
+          Proposta técnica e financeira para concepção, desenvolvimento, registo de domínio, alojamento, correio electrónico corporativo (até 2 contas) e suporte contínuo do portal oficial da AEBSA em Angola.
+        </p>
+
+        <div class="cover-client">
+          <div>
+            <div class="cover-client-label">Preparada exclusivamente para</div>
+            <div class="cover-client-name">AEBSA — Associação de Empresas Bio-Saneamento de Angola</div>
+            <div class="cover-client-sub">Portal Editorial do Sector, Directório de Associados &amp; Presença Institucional</div>
+          </div>
+          <div class="client-logo-frame">
+            <img src="/p/aebsa-7m3q/assets/aebsa-logo.jpg" alt="Logótipo AEBSA — Associação de Empresas Bio-Saneamento de Angola" />
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div>
+          <div class="meta-label">Entidade Proponente</div>
+          <div class="meta-value">d’ifafe · LABS</div>
+        </div>
+        <div>
+          <div class="meta-label">Mercado &amp; Moeda</div>
+          <div class="meta-value">Angola · Kwanzas (AOA)</div>
+        </div>
+        <div>
+          <div class="meta-label">Opções Apresentadas</div>
+          <div class="meta-value">3 Propostas Discriminadas</div>
+        </div>
+        <div>
+          <div class="meta-label">Validade</div>
+          <div class="meta-value">30 Dias</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: CONTEXTO & ARQUITECTURA -->
+    <section class="section">
+      <div class="section-top">
+        <div class="section-intro">
+          <div class="section-index"><span class="dot"></span>01 / Enquadramento &amp; Objectivos</div>
+          <h2>Um portal editorial próprio para o sector de bio-saneamento</h2>
+        </div>
+        <div class="running-brand">
+          <span class="difafe-lockup sm" aria-hidden="true">
+            <span class="difafe-word">d’ifafe</span>
+            <svg class="difafe-hanko" viewBox="0 0 512 512" fill="none">
+              <rect width="512" height="512" rx="64" fill="#B52326" />
+              <path d="M228 76 V436 H76 V256 H436 M294 436 V76 H436" stroke="#F7F6F3" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <p>
+        Enquanto representante oficial das empresas de bio-saneamento em Angola, a <strong>AEBSA</strong> necessita de um meio de comunicação institucional independente que centralize notícias do sector, comunicados oficiais, legislação ambiental e a visibilidade das empresas associadas.
+      </p>
+      <p>
+        Esta proposta foi estruturada com base nos valores reais do mercado angolano, priorizando carregamento rápido em redes móveis (3G/4G/5G), gestão editorial autónoma pela equipa da associação e discriminação transparente de cada rubrica: <strong>Portal</strong>, <strong>Domínio</strong>, <strong>Alojamento</strong>, <strong>E-mails (máximo 2 contas)</strong> e <strong>Suporte</strong>.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">01 · Editorial</div>
+          <h3>Informação &amp; Credibilidade</h3>
+          <p>Organização jornalística clara por editorias, comunicados oficiais, documentos em PDF e partilha optimizada no WhatsApp e LinkedIn.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 · Institucional</div>
+          <h3>Visibilidade dos Associados</h3>
+          <p>Apresentação da associação, órgãos sociais, directório de empresas associadas e formulário online para adesão de novos membros.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 · Infra-estrutura</div>
+          <h3>Fiabilidade em Angola</h3>
+          <p>Páginas leves para leitura em telemóveis, certificado SSL activo, domínio próprio e até 2 contas de correio electrónico corporativo.</p>
+        </div>
+      </div>
+
+      <!-- Signature Visual: Portal Editorial Blueprint -->
+      <div class="blueprint-wrap">
+        <div class="blueprint-header">
+          <div class="blueprint-title">Esquema de Arquitectura Editorial — Portal AEBSA</div>
+          <div class="blueprint-caption">Desktop &amp; Mobile · Estrutura de Referência</div>
+        </div>
+        <div class="wireframe-grid">
+          <div class="wf-desktop">
+            <div class="wf-bar">
+              <span class="wf-brand-dot"><i></i>AEBSA</span>
+              <span class="wf-nav">
+                <span>Notícias</span>
+                <span>Bio-Saneamento</span>
+                <span>Associados</span>
+                <span>Legislação</span>
+                <span>Adesão</span>
+              </span>
+            </div>
+            <div class="wf-main">
+              <div class="wf-hero">
+                <div>
+                  <div class="wf-tag">Manchete Principal · Sector</div>
+                  <div class="wf-headline">AEBSA promove encontro nacional sobre gestão sustentável de resíduos e bio-saneamento</div>
+                </div>
+                <div class="wf-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+              <div class="wf-side">
+                <div class="wf-item">
+                  <div class="wf-item-title">Últimas Notícias</div>
+                  <div class="wf-item-sub">Actualizações diárias e artigos de opinião</div>
+                </div>
+                <div class="wf-item">
+                  <div class="wf-item-title">Comunicados Oficiais</div>
+                  <div class="wf-item-sub">Notas da direcção e anexos em PDF</div>
+                </div>
+                <div class="wf-item">
+                  <div class="wf-item-title">Newsletter Sectorial</div>
+                  <div class="wf-item-sub">Subscrição directa por e-mail</div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-strip">
+              <div class="wf-strip-box">Directório<small>Empresas associadas</small></div>
+              <div class="wf-strip-box">Legislação<small>Normas e relatórios</small></div>
+              <div class="wf-strip-box">Como Associar-se<small>Formulário online</small></div>
+            </div>
+          </div>
+
+          <div class="wf-mobile">
+            <div class="wf-bar">
+              <span class="wf-brand-dot"><i></i>AEBSA</span>
+              <span>Menu</span>
+            </div>
+            <div class="wf-mobile-body">
+              <div class="wf-item">
+                <div class="wf-tag" style="margin-bottom: 3px;">Destaque Mobile</div>
+                <div class="wf-item-title">Leitura leve em 3G/4G</div>
+                <div class="wf-item-sub">Imagens comprimidas e carregamento imediato</div>
+              </div>
+              <div class="wf-item">
+                <div class="wf-item-title">Partilha WhatsApp</div>
+                <div class="wf-item-sub">Pré-visualização limpa com título e fotografia</div>
+              </div>
+              <div class="wf-mobile-pill">Aderir à AEBSA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ETAPAS DO PORTAL -->
+    <section class="section section-paper">
+      <div class="section-index"><span class="dot"></span>02 / Metodologia &amp; Etapas do Projecto</div>
+      <h2>Desenvolvimento estruturado em 5 etapas</h2>
+      <p class="section-intro">Cada etapa conclui-se com a validação formal da direcção da AEBSA, assegurando controlo total sobre o prazo, o desenho visual e a qualidade técnica.</p>
+
+      <div class="stages-list">
+        <div class="stage-row">
+          <div class="stage-code">01</div>
+          <div class="stage-title">Descoberta &amp; Arquitectura Editorial</div>
+          <div class="stage-desc">Reunião de levantamento com a direcção da AEBSA; definição das editorias de notícias (<em>Bio-Saneamento, Ambiente, Legislação, Eventos, Comunicados</em>) e mapa completo do portal (<em>sitemap</em>).</div>
+          <div class="stage-time">Semana 1</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-code">02</div>
+          <div class="stage-title">Design UI/UX &amp; Identidade Digital</div>
+          <div class="stage-desc">Aplicação da identidade visual da AEBSA (verde institucional, azul e branco); desenho da capa editorial, página de notícia e páginas institucionais em versões Desktop e Mobile.</div>
+          <div class="stage-time">Semanas 1–2</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-code">03</div>
+          <div class="stage-title">Desenvolvimento do Portal &amp; CMS</div>
+          <div class="stage-desc">Programação do portal e do painel de gestão de conteúdos para publicação autónoma de notícias, fotografias, vídeos, anexos PDF, agendamento, pesquisa e formulários de adesão.</div>
+          <div class="stage-time">Semanas 2–4</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-code">04</div>
+          <div class="stage-title">Domínio, Alojamento, E-mails &amp; SEO</div>
+          <div class="stage-desc">Registo e configuração DNS do domínio; activação de certificado SSL (HTTPS); configuração de até <strong>2 contas de e-mail corporativo</strong> (SPF, DKIM e DMARC); optimização mobile e Google Analytics.</div>
+          <div class="stage-time">Semanas 4–5</div>
+        </div>
+        <div class="stage-row">
+          <div class="stage-code">05</div>
+          <div class="stage-title">Testes, Formação &amp; Lançamento</div>
+          <div class="stage-desc">Verificação de segurança, velocidade e compatibilidade em telemóveis; formação prática da equipa editorial da AEBSA + Manual em PDF; publicação oficial e entrega de todas as credenciais.</div>
+          <div class="stage-time">Semanas 5–6</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: QUADRO COMPARATIVO -->
+    <section class="section">
+      <div class="section-index"><span class="dot"></span>03 / Comparativo de Investimento</div>
+      <h2>Três propostas discriminadas por rubrica</h2>
+      <p class="section-intro">Valores apresentados em <strong>Kwanzas (AOA / Kz)</strong>, separando de forma clara o desenvolvimento do portal, o registo do domínio, o alojamento, as contas de e-mail (limite máximo de 2 contas) e o suporte mensal ou anual.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Componente / Rubrica</th>
+              <th class="col-num" style="width: 22%;">
+                Proposta 01<span class="sub-note">Essencial</span>
+              </th>
+              <th class="col-num col-rec" style="width: 22%;">
+                Proposta 02<span class="sub-note">Profissional</span>
+                <span class="rec-note">Recomendada</span>
+              </th>
+              <th class="col-num" style="width: 22%;">
+                Proposta 03<span class="sub-note">Institucional Premium</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>1. Desenvolvimento do Portal</strong>
+                <span class="sub-note">Etapas 01 a 05 (Design, CMS, Formação)</span>
+              </td>
+              <td class="col-num">480.000 Kz</td>
+              <td class="col-num col-rec">890.000 Kz</td>
+              <td class="col-num">1.650.000 Kz</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>2. Registo de Domínio (1.º Ano)</strong>
+                <span class="sub-note">Configuração DNS em nome da AEBSA</span>
+              </td>
+              <td class="col-num">25.000 Kz<span class="sub-note">.com ou .org</span></td>
+              <td class="col-num col-rec">35.000 Kz<span class="sub-note">.org.ao ou .ao</span></td>
+              <td class="col-num">70.000 Kz<span class="sub-note">.org.ao + .ao</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>3. Alojamento Web &amp; SSL (1.º Ano)</strong>
+                <span class="sub-note">Servidor seguro HTTPS e cópias de segurança</span>
+              </td>
+              <td class="col-num">70.000 Kz<span class="sub-note">SSD Base</span></td>
+              <td class="col-num col-rec">120.000 Kz<span class="sub-note">NVMe + CDN</span></td>
+              <td class="col-num">190.000 Kz<span class="sub-note">VPS Cloud + Cloudflare</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>4. E-mails Corporativos (1.º Ano)</strong>
+                <span class="sub-note">Máximo de 2 contas + SPF/DKIM/DMARC</span>
+              </td>
+              <td class="col-num">45.000 Kz<span class="sub-note">2 contas × 5 GB</span></td>
+              <td class="col-num col-rec">85.000 Kz<span class="sub-note">2 contas × 15 GB</span></td>
+              <td class="col-num">140.000 Kz<span class="sub-note">2 contas × 30 GB+</span></td>
+            </tr>
+            <tr class="total-row">
+              <td>Total de Implementação (1.º Ano)</td>
+              <td class="col-num">620.000 Kz</td>
+              <td class="col-num">1.130.000 Kz</td>
+              <td class="col-num">2.050.000 Kz</td>
+            </tr>
+            <tr class="support-row">
+              <td>
+                <strong>5. Suporte &amp; Manutenção (Mensal)</strong>
+                <span class="sub-note">Actualizações, segurança, backups e apoio</span>
+              </td>
+              <td class="col-num">45.000 Kz / mês</td>
+              <td class="col-num col-rec">65.000 Kz / mês</td>
+              <td class="col-num">110.000 Kz / mês</td>
+            </tr>
+            <tr>
+              <td>
+                Suporte Anual <span class="sub-note">Pagamento anual com 2 meses de oferta</span>
+              </td>
+              <td class="col-num">450.000 Kz / ano</td>
+              <td class="col-num col-rec">650.000 Kz / ano</td>
+              <td class="col-num">1.100.000 Kz / ano</td>
+            </tr>
+            <tr>
+              <td>Prazo Estimado de Entrega</td>
+              <td class="col-num">3 – 4 semanas</td>
+              <td class="col-num col-rec">5 – 6 semanas</td>
+              <td class="col-num">7 – 9 semanas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: DETALHAMENTO DAS 3 PROPOSTAS -->
+    <section class="section section-paper">
+      <div class="section-index"><span class="dot"></span>04 / Detalhamento Técnico</div>
+      <h2>Escopo completo de cada proposta</h2>
+
+      <!-- PROPOSTA 01 -->
+      <article class="proposal-block">
+        <div class="proposal-head">
+          <div>
+            <div class="proposal-kicker">Proposta 01 · Entrada Profissional</div>
+            <h3>Portal Essencial</h3>
+            <p>Solução directa e económica para lançar a presença institucional da AEBSA com publicação autónoma de notícias e comunicados.</p>
+          </div>
+          <div class="proposal-price-box">
+            <div class="price-label">Implementação (1.º Ano)</div>
+            <div class="price-total">620.000 Kz</div>
+            <div class="price-support">Suporte: 45.000 Kz/mês</div>
+          </div>
+        </div>
+        <div class="proposal-body">
+          <div>
+            <div class="proposal-col-title">Funcionalidades Incluídas</div>
+            <ul class="feature-list">
+              <li>Layout editorial limpo adaptado às cores e ao logótipo da AEBSA (Desktop e Mobile).</li>
+              <li>Até 5 páginas institucionais (Início/Notícias, Sobre a AEBSA, Direcção, Associados e Contactos).</li>
+              <li>Painel CMS intuitivo para publicação ilimitada de notícias por categorias e imagens.</li>
+              <li>Integração directa com WhatsApp, Facebook e LinkedIn.</li>
+              <li>Formação inicial de 1h30 para publicação e gestão básica de conteúdos.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="proposal-col-title">Discriminação de Preços</div>
+            <ul class="breakdown-list">
+              <li class="breakdown-item">
+                <div><span class="b-name">Desenvolvimento do Portal</span><span class="b-detail">Etapas 01–05 completas</span></div>
+                <span class="b-val">480.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Domínio (.com ou .org)</span><span class="b-detail">Registo 1 ano + DNS</span></div>
+                <span class="b-val">25.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Alojamento SSD + SSL</span><span class="b-detail">1 ano com cópias semanais</span></div>
+                <span class="b-val">70.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">E-mails Corporativos (2 contas)</span><span class="b-detail">Ex.: geral@ e comunicacao@ (5 GB cada)</span></div>
+                <span class="b-val">45.000 Kz</span>
+              </li>
+            </ul>
+            <div class="support-note">
+              <strong>Suporte Mensal — 45.000 Kz/mês (ou 450.000 Kz/ano)</strong>
+              Actualizações mensais de segurança, cópias de segurança, monitorização básica e até 2h/mês de apoio técnico (resposta até 24h úteis).
+            </div>
+          </div>
+        </div>
+        <div class="proposal-foot-action no-print">
+          <button type="button" class="btn-select-plan" data-choose-plan="01">Seleccionar Proposta 01</button>
+        </div>
+      </article>
+
+      <!-- PROPOSTA 02 (RECOMENDADA) -->
+      <article class="proposal-block recommended">
+        <div class="proposal-head">
+          <div>
+            <div class="proposal-kicker">Proposta 02 · Opção Recomendada</div>
+            <h3>Portal Profissional de Notícias</h3>
+            <p>O equilíbrio ideal entre investimento e alcance institucional: domínio oficial angolano, capa jornalística completa, directório de associados e optimização mobile.</p>
+          </div>
+          <div class="proposal-price-box">
+            <div class="price-label">Implementação (1.º Ano)</div>
+            <div class="price-total">1.130.000 Kz</div>
+            <div class="price-support">Suporte: 65.000 Kz/mês</div>
+          </div>
+        </div>
+        <div class="proposal-body">
+          <div>
+            <div class="proposal-col-title">Funcionalidades Incluídas</div>
+            <ul class="feature-list">
+              <li>Design editorial personalizado com capa jornalística (Manchete Principal, Últimas Notícias, Comunicados Oficiais e Destaques).</li>
+              <li>Gestão editorial completa: categorias, etiquetas, vídeos (YouTube), galerias fotográficas, anexos em PDF e agendamento de publicações.</li>
+              <li><strong>Directório de Empresas Associadas</strong> e <strong>Formulário Online de Adesão</strong> para novos membros.</li>
+              <li>Subscrição de newsletter por e-mail + cartões <em>Open Graph</em> optimizados para partilha limpa no WhatsApp e redes sociais.</li>
+              <li>SEO técnico para Google News/Search, Google Analytics 4 e optimização de velocidade para redes móveis angolanas.</li>
+              <li>Formação prática de 3 horas (até 3 colaboradores) + Manual Editorial ilustrado em PDF.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="proposal-col-title">Discriminação de Preços</div>
+            <ul class="breakdown-list">
+              <li class="breakdown-item">
+                <div><span class="b-name">Desenvolvimento do Portal</span><span class="b-detail">Portal editorial + institucional (Etapas 01–05)</span></div>
+                <span class="b-val">890.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Domínio Nacional (.org.ao / .ao)</span><span class="b-detail">Registo 1 ano + gestão DNS</span></div>
+                <span class="b-val">35.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Alojamento NVMe + CDN + SSL</span><span class="b-detail">Alta velocidade e cópias diárias</span></div>
+                <span class="b-val">120.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">E-mails Corporativos (2 contas)</span><span class="b-detail">15 GB cada + anti-spam + SPF/DKIM/DMARC</span></div>
+                <span class="b-val">85.000 Kz</span>
+              </li>
+            </ul>
+            <div class="support-note">
+              <strong>Suporte Profissional — 65.000 Kz/mês (ou 650.000 Kz/ano)</strong>
+              Inclui 30 dias pós-lançamento gratuitos. Monitorização 24/7, cópias diárias externas, relatórios trimestrais e até 5h/mês de apoio técnico e editorial (resposta até 8h úteis).
+            </div>
+          </div>
+        </div>
+        <div class="proposal-foot-action no-print">
+          <button type="button" class="btn-select-plan" data-choose-plan="02">Seleccionar Proposta 02 (Recomendada)</button>
+        </div>
+      </article>
+
+      <!-- PROPOSTA 03 -->
+      <article class="proposal-block">
+        <div class="proposal-head">
+          <div>
+            <div class="proposal-kicker">Proposta 03 · Ecossistema Completo</div>
+            <h3>Institucional Premium &amp; Redacção</h3>
+            <p>Plataforma construída de raiz para posicionamento nacional e regional (SADC), preparada para redacção multi-utilizador, biblioteca legal, patrocínios e versão bilingue.</p>
+          </div>
+          <div class="proposal-price-box">
+            <div class="price-label">Implementação (1.º Ano)</div>
+            <div class="price-total">2.050.000 Kz</div>
+            <div class="price-support">Suporte: 110.000 Kz/mês</div>
+          </div>
+        </div>
+        <div class="proposal-body">
+          <div>
+            <div class="proposal-col-title">Funcionalidades Incluídas</div>
+            <ul class="feature-list">
+              <li>Design UI/UX exclusivo criado de raiz com sistema de design editorial dedicado.</li>
+              <li><strong>Redacção Multi-Utilizador:</strong> perfis Administrador, Editor-Chefe e Redactor com fluxo de revisão antes da publicação.</li>
+              <li><strong>Directório Interactivo de Associados:</strong> pesquisa e filtros por província e área de actuação com página dedicada por empresa.</li>
+              <li><strong>Biblioteca Digital &amp; Legislação:</strong> repositório pesquisável de decretos, normas ambientais e relatórios anuais em PDF.</li>
+              <li><strong>Agenda de Eventos &amp; Patrocínios:</strong> calendário com pré-inscrição e gestão nativa de banners para patrocinadores do sector.</li>
+              <li><strong>Versão Bilingue (Português / Inglês)</strong> orientada a parceiros, doadores e investidores internacionais.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="proposal-col-title">Discriminação de Preços</div>
+            <ul class="breakdown-list">
+              <li class="breakdown-item">
+                <div><span class="b-name">Desenvolvimento à Medida</span><span class="b-detail">Ecossistema editorial completo (Etapas 01–05)</span></div>
+                <span class="b-val">1.650.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Domínios (.org.ao + .ao)</span><span class="b-detail">Protecção dupla de marca (1 ano)</span></div>
+                <span class="b-val">70.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">Infra-estrutura VPS + Cloudflare Pro</span><span class="b-detail">Firewall Web, anti-DDoS e alta escala</span></div>
+                <span class="b-val">190.000 Kz</span>
+              </li>
+              <li class="breakdown-item">
+                <div><span class="b-name">E-mails Enterprise (2 contas)</span><span class="b-detail">Google Workspace / M365 (30 GB+ e Drive)</span></div>
+                <span class="b-val">140.000 Kz</span>
+              </li>
+            </ul>
+            <div class="support-note">
+              <strong>Suporte &amp; Evolução — 110.000 Kz/mês (ou 1.100.000 Kz/ano)</strong>
+              Inclui 60 dias pós-lançamento gratuitos. Monitorização 24/7, auditorias trimestrais de SEO/segurança e até 10h/mês de suporte prioritário e melhorias contínuas (resposta até 4h úteis).
+            </div>
+          </div>
+        </div>
+        <div class="proposal-foot-action no-print">
+          <button type="button" class="btn-select-plan" data-choose-plan="03">Seleccionar Proposta 03</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 05: CONDIÇÕES & RENOVAÇÕES -->
+    <section class="section">
+      <div class="section-index"><span class="dot"></span>05 / Condições Comerciais</div>
+      <h2>Pagamento, propriedade e renovação anual</h2>
+
+      <div class="terms-grid">
+        <div class="term-item">
+          <h3>Condições de Pagamento</h3>
+          <ul class="feature-list">
+            <li><strong>40%</strong> na adjudicação e início da Etapa 01 (inclui registo imediato do domínio e alojamento);</li>
+            <li><strong>30%</strong> na aprovação do design e entrega em ambiente de demonstração (Etapa 03);</li>
+            <li><strong>30%</strong> na formação da equipa e lançamento oficial do portal (Etapa 05).</li>
+          </ul>
+        </div>
+        <div class="term-item">
+          <h3>Renovação a partir do 2.º Ano</h3>
+          <ul class="feature-list">
+            <li><strong>Proposta 01:</strong> 140.000 Kz/ano (Domínio + Alojamento + 2 E-mails);</li>
+            <li><strong>Proposta 02:</strong> 240.000 Kz/ano (Domínio + Alojamento + 2 E-mails);</li>
+            <li><strong>Proposta 03:</strong> 400.000 Kz/ano (Domínios + VPS + 2 E-mails);</li>
+            <li>Plano de suporte mensal ou anual renovável conforme opção da AEBSA.</li>
+          </ul>
+        </div>
+        <div class="term-item">
+          <h3>Propriedade &amp; Garantias</h3>
+          <p>Após liquidação integral, o domínio, os conteúdos, o código do portal e as 2 contas de e-mail pertencem <strong>100% à AEBSA</strong>, com entrega completa de todas as credenciais e acessos administrativos.</p>
+        </div>
+        <div class="term-item">
+          <h3>Exclusões Claras</h3>
+          <p>Não estão incluídos (salvo contratação adicional): redacção jornalística contínua de notícias, sessões fotográficas presenciais, tradução juramentada de documentos extensos e investimento em publicidade paga.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: INQUÉRITO INTERACTIVO & ENVIO VIA WHATSAPP (SCREEN ONLY) -->
+    <section id="inquerito" class="survey-section no-print">
+      <div class="section-index"><span class="dot"></span>06 / Inquérito de Resposta &amp; Adjudicação</div>
+      <h2>Confirmar opção e enviar directamente por WhatsApp</h2>
+      <p class="section-intro">
+        Preencha os campos abaixo com a decisão da direcção da AEBSA. Ao submeter, o resumo completo da sua escolha é preparado automaticamente para envio imediato via WhatsApp à equipa <strong>d’ifafe · LABS</strong>.
+      </p>
+
+      <form id="proposalSurvey" class="survey-form" novalidate>
+        <!-- Step A: Plan -->
+        <div>
+          <span class="survey-group-label">1. Proposta seleccionada</span>
+          <div class="option-cards" id="planCards">
+            <label class="opt-card" data-plan="01">
+              <input type="radio" name="plan" value="01" />
+              <div class="opt-card-title">Proposta 01 · Essencial</div>
+              <div class="opt-card-price">620.000 Kz</div>
+              <div class="opt-card-sub">3–4 semanas · .com/.org · 2 e-mails</div>
+            </label>
+            <label class="opt-card selected" data-plan="02">
+              <input type="radio" name="plan" value="02" checked />
+              <div class="opt-card-title">Proposta 02 · Profissional</div>
+              <div class="opt-card-price">1.130.000 Kz</div>
+              <div class="opt-card-sub">Recomendada · .org.ao · 2 e-mails</div>
+            </label>
+            <label class="opt-card" data-plan="03">
+              <input type="radio" name="plan" value="03" />
+              <div class="opt-card-title">Proposta 03 · Premium</div>
+              <div class="opt-card-price">2.050.000 Kz</div>
+              <div class="opt-card-sub">7–9 semanas · Bilingue · VPS</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step B: Support -->
+        <div>
+          <span class="survey-group-label">2. Modalidade de suporte técnico</span>
+          <div class="option-cards" id="supportCards">
+            <label class="opt-card selected" data-support="mensal">
+              <input type="radio" name="support" value="mensal" checked />
+              <div class="opt-card-title">Suporte Mensal</div>
+              <div class="opt-card-price" id="priceSupportMonthly">65.000 Kz / mês</div>
+              <div class="opt-card-sub">Flexibilidade mensal</div>
+            </label>
+            <label class="opt-card" data-support="anual">
+              <input type="radio" name="support" value="anual" />
+              <div class="opt-card-title">Suporte Anual</div>
+              <div class="opt-card-price" id="priceSupportAnnual">650.000 Kz / ano</div>
+              <div class="opt-card-sub">Inclui 2 meses de oferta</div>
+            </label>
+            <label class="opt-card" data-support="nenhum">
+              <input type="radio" name="support" value="nenhum" />
+              <div class="opt-card-title">Sem suporte por agora</div>
+              <div class="opt-card-price">0 Kz</div>
+              <div class="opt-card-sub">Apenas implementação 1.º ano</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step C: Domain & 2 Emails -->
+        <div>
+          <span class="survey-group-label">3. Preferência de domínio e contas de e-mail <span class="survey-group-hint">(máximo 2 contas)</span></span>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="domainInput">Domínio pretendido</label>
+              <input id="domainInput" type="text" placeholder="ex.: aebsa.org.ao" />
+            </div>
+            <div class="field">
+              <label for="email1Input">1.ª conta de e-mail corporativo</label>
+              <input id="email1Input" type="text" placeholder="ex.: geral@aebsa.org.ao" />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top: 14px;">
+            <div class="field">
+              <label for="email2Input">2.ª conta de e-mail corporativo (opcional)</label>
+              <input id="email2Input" type="text" placeholder="ex.: comunicacao@aebsa.org.ao" />
+            </div>
+            <div class="field">
+              <label for="startDateInput">Previsão de arranque desejada</label>
+              <input id="startDateInput" type="text" placeholder="ex.: Imediato / Próxima semana" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step D: Contact & Notes -->
+        <div>
+          <span class="survey-group-label">4. Identificação do representante da AEBSA</span>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="nameInput">Nome completo *</label>
+              <input id="nameInput" type="text" required placeholder="Nome do responsável" />
+            </div>
+            <div class="field">
+              <label for="roleInput">Cargo / Função na AEBSA</label>
+              <input id="roleInput" type="text" placeholder="ex.: Direcção / Secretário-Geral" />
+            </div>
+          </div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="notesInput">Observações, dúvidas ou pedido de reunião (opcional)</label>
+            <textarea id="notesInput" placeholder="Ex.: Gostaríamos de agendar uma breve reunião de alinhamento ou esclarecer as condições de pagamento."></textarea>
+          </div>
+        </div>
+
+        <!-- Live Summary -->
+        <div class="survey-summary">
+          <div class="summary-left">
+            <strong id="summaryPlanName">Proposta 02 — Portal Profissional de Notícias</strong>
+            <span id="summaryMeta">Implementação (1.º Ano) + Suporte Mensal</span>
+          </div>
+          <div class="summary-right">
+            <div class="summary-total" id="summaryTotal">1.130.000 Kz</div>
+            <div class="summary-support" id="summarySupport">+ 65.000 Kz / mês de suporte</div>
+          </div>
+        </div>
+
+        <div class="survey-actions">
+          <button type="submit" class="btn-wa">
+            <span>Enviar Resposta via WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" id="copySummaryBtn" class="btn-secondary">Copiar resumo</button>
+          <a id="emailFallbackLink" class="btn-secondary" href="mailto:domingosifafe@gmail.com">Enviar por e-mail</a>
+        </div>
+        <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- CLOSING & SIGNATURE (OBSIDIAN) -->
+    <footer class="closing">
+      <div class="section-index"><span class="dot"></span>07 / Adjudicação &amp; Arranque</div>
+      <h2>Próximos passos para o arranque do projecto</h2>
+      <p>Para dar início aos trabalhos, basta responder ao inquérito acima via WhatsApp ou formalizar abaixo a proposta seleccionada (01, 02 ou 03), confirmando o nome de domínio e as 2 contas de correio electrónico corporativo.</p>
+
+      <div class="sign-grid">
+        <div>
+          <div class="sign-line"></div>
+          <div class="sign-party">d’ifafe · LABS</div>
+          <div class="sign-role">Domingos Manuel Ifafe · Engenharia Digital &amp; Soluções Web</div>
+        </div>
+        <div>
+          <div class="sign-line"></div>
+          <div class="sign-party">AEBSA — Associação de Empresas Bio-Saneamento de Angola</div>
+          <div class="sign-role">Aprovação da Direcção</div>
+          <div class="sign-choice">Opção seleccionada: [ 01 ] &nbsp; [ 02 ] &nbsp; [ 03 ]</div>
+        </div>
+      </div>
+
+      <div class="closing-foot">
+        <div class="closing-foot-meta">Ref. DIF-LABS-2026-AEBSA-01 · Validade 30 dias</div>
+        <div class="closing-foot-brand">
+          <span class="difafe-lockup md" aria-label="d’ifafe">
+            <span class="difafe-word">d’ifafe</span>
+            <svg class="difafe-hanko" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+              <rect width="512" height="512" rx="64" fill="#B52326" />
+              <path d="M228 76 V436 H76 V256 H436 M294 436 V76 H436" stroke="#F7F6F3" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '351927940296';
+      const CONTACT_EMAIL = 'domingosifafe@gmail.com';
+
+      const PLANS = {
+        '01': {
+          label: 'Proposta 01 — Portal Essencial',
+          impl: '620.000 Kz',
+          monthly: '45.000 Kz / mês',
+          annual: '450.000 Kz / ano'
+        },
+        '02': {
+          label: 'Proposta 02 — Portal Profissional de Notícias',
+          impl: '1.130.000 Kz',
+          monthly: '65.000 Kz / mês',
+          annual: '650.000 Kz / ano'
+        },
+        '03': {
+          label: 'Proposta 03 — Institucional Premium & Redacção',
+          impl: '2.050.000 Kz',
+          monthly: '110.000 Kz / mês',
+          annual: '1.100.000 Kz / ano'
+        }
+      };
+
+      let selectedPlan = '02';
+      let selectedSupport = 'mensal';
+
+      const form = document.getElementById('proposalSurvey');
+      const planCards = document.querySelectorAll('#planCards .opt-card');
+      const supportCards = document.querySelectorAll('#supportCards .opt-card');
+      const priceSupportMonthly = document.getElementById('priceSupportMonthly');
+      const priceSupportAnnual = document.getElementById('priceSupportAnnual');
+      const summaryPlanName = document.getElementById('summaryPlanName');
+      const summaryMeta = document.getElementById('summaryMeta');
+      const summaryTotal = document.getElementById('summaryTotal');
+      const summarySupport = document.getElementById('summarySupport');
+      const feedback = document.getElementById('formFeedback');
+      const copyBtn = document.getElementById('copySummaryBtn');
+      const emailLink = document.getElementById('emailFallbackLink');
+
+      function updateUI() {
+        const plan = PLANS[selectedPlan];
+        planCards.forEach((card) => {
+          const isMatch = card.dataset.plan === selectedPlan;
+          card.classList.toggle('selected', isMatch);
+          card.querySelector('input').checked = isMatch;
+        });
+
+        supportCards.forEach((card) => {
+          const isMatch = card.dataset.support === selectedSupport;
+          card.classList.toggle('selected', isMatch);
+          card.querySelector('input').checked = isMatch;
+        });
+
+        priceSupportMonthly.textContent = plan.monthly;
+        priceSupportAnnual.textContent = plan.annual;
+        summaryPlanName.textContent = plan.label;
+        summaryTotal.textContent = plan.impl;
+
+        if (selectedSupport === 'mensal') {
+          summaryMeta.textContent = 'Implementação (1.º Ano) + Suporte Mensal';
+          summarySupport.textContent = '+ ' + plan.monthly + ' de suporte';
+        } else if (selectedSupport === 'anual') {
+          summaryMeta.textContent = 'Implementação (1.º Ano) + Suporte Anual (2 meses de oferta)';
+          summarySupport.textContent = '+ ' + plan.annual + ' de suporte';
+        } else {
+          summaryMeta.textContent = 'Apenas Implementação (1.º Ano)';
+          summarySupport.textContent = 'Sem plano de suporte por agora';
+        }
+
+        const msg = buildMessage();
+        emailLink.href = 'mailto:' + CONTACT_EMAIL +
+          '?subject=' + encodeURIComponent('Resposta à Proposta AEBSA (DIF-LABS-2026-AEBSA-01)') +
+          '&body=' + encodeURIComponent(msg);
+      }
+
+      function buildMessage() {
+        const plan = PLANS[selectedPlan];
+        const name = document.getElementById('nameInput').value.trim() || 'Não indicado';
+        const role = document.getElementById('roleInput').value.trim() || 'Não indicado';
+        const domain = document.getElementById('domainInput').value.trim() || 'A definir na reunião';
+        const email1 = document.getElementById('email1Input').value.trim() || 'A definir';
+        const email2 = document.getElementById('email2Input').value.trim() || 'Nenhum / A definir';
+        const startDate = document.getElementById('startDateInput').value.trim() || 'A combinar';
+        const notes = document.getElementById('notesInput').value.trim();
+
+        let supportText = 'Sem suporte por agora';
+        if (selectedSupport === 'mensal') supportText = 'Mensal (' + plan.monthly + ')';
+        if (selectedSupport === 'anual') supportText = 'Anual com 2 meses de oferta (' + plan.annual + ')';
+
+        const lines = [
+          '*RESPOSTA À PROPOSTA COMERCIAL — AEBSA*',
+          'Ref.: DIF-LABS-2026-AEBSA-01',
+          '',
+          '*1. Opção Seleccionada:* ' + plan.label,
+          '*Investimento (1.º Ano):* ' + plan.impl,
+          '*2. Suporte Técnico:* ' + supportText,
+          '',
+          '*3. Domínio & E-mails (máx. 2):*',
+          '- Domínio pretendido: ' + domain,
+          '- 1.º E-mail: ' + email1,
+          '- 2.º E-mail: ' + email2,
+          '- Previsão de arranque: ' + startDate,
+          '',
+          '*4. Representante AEBSA:*',
+          '- Nome: ' + name,
+          '- Cargo: ' + role
+        ];
+
+        if (notes) {
+          lines.push('', '*Observações:*', notes);
+        }
+
+        return lines.join('\n');
+      }
+
+      planCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedPlan = card.dataset.plan;
+          updateUI();
+        });
+      });
+
+      supportCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedSupport = card.dataset.support;
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('[data-choose-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlan = btn.getAttribute('data-choose-plan');
+          updateUI();
+          document.getElementById('inquerito').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      ['nameInput', 'roleInput', 'domainInput', 'email1Input', 'email2Input', 'startDateInput', 'notesInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateUI);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('nameInput');
+        if (!nameInput.value.trim()) {
+          feedback.className = 'form-feedback';
+          feedback.textContent = 'Por favor, indique o seu nome completo antes de enviar via WhatsApp.';
+          nameInput.focus();
+          return;
+        }
+
+        const message = buildMessage();
+        const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+        feedback.className = 'form-feedback ok';
+        feedback.textContent = 'A abrir o WhatsApp com o resumo preenchido…';
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const message = buildMessage();
+        try {
+          await navigator.clipboard.writeText(message);
+          feedback.className = 'form-feedback ok';
+          feedback.textContent = 'Resumo copiado para a área de transferência.';
+        } catch {
+          feedback.className = 'form-feedback';
+          feedback.textContent = 'Não foi possível copiar automaticamente. Utilize o botão de envio via WhatsApp.';
+        }
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
