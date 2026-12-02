@@ -38,6 +38,7 @@
     html {
       font-size: 15px;
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -48,6 +49,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      overflow-x: clip;
     }
 
     /* Official d'ifafe Brand Lockup — immune to CSS text-transform inheritance */
@@ -646,9 +648,19 @@
     }
 
     /* ── COMPARISON TABLE ── */
+    .table-scroll-hint {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+      margin-bottom: -18px;
+    }
+
     .table-wrap {
       margin-top: 28px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: var(--white);
       border: 1px solid var(--line);
     }
@@ -1277,28 +1289,181 @@
     }
 
     @media (max-width: 820px) {
-      .cover, .section, .survey-section, .closing {
-        padding: 32px 24px;
+      body {
+        background-color: var(--stone);
       }
-      .cover-footer, .pillars-grid, .wireframe-grid, .wf-main, .proposal-body, .terms-grid, .option-cards, .form-grid-2, .sign-grid {
+      .document {
+        margin: 0;
+        border: none;
+      }
+      .action-bar {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .action-bar-ref {
+        display: none;
+      }
+      .btn-bar-ghost, .btn-print {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+      .cover {
+        min-height: auto;
+        padding: 32px 20px 36px;
+      }
+      .cover-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-bottom: 20px;
+      }
+      .cover-doc-id {
+        text-align: left;
+      }
+      .cover-body {
+        padding: 36px 0 28px;
+      }
+      h1, .cover h1 {
+        font-size: clamp(28px, 7.6vw, 38px);
+        line-height: 1.16;
+      }
+      h2 {
+        font-size: clamp(22px, 5.8vw, 26px);
+      }
+      .cover-lead {
+        font-size: 15px;
+      }
+      .cover-client {
+        margin-top: 32px;
+        padding-top: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .client-logo-frame {
+        padding: 10px 14px;
+      }
+      .client-logo-frame img {
+        height: auto;
+        max-height: 44px;
+        max-width: 100%;
+      }
+      .cover-footer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 16px;
+        padding-top: 22px;
+      }
+      .section, .survey-section, .closing {
+        padding: 36px 20px;
+      }
+      .running-brand {
+        display: none;
+      }
+      .pillars-grid, .wireframe-grid, .wf-main, .wf-strip, .proposal-body, .terms-grid, .option-cards, .form-grid-2, .sign-grid {
         grid-template-columns: 1fr;
+      }
+      .pillars-grid {
+        gap: 24px;
+        margin-top: 28px;
+      }
+      .blueprint-wrap {
+        padding: 18px 16px;
+        margin-top: 28px;
+      }
+      .blueprint-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .wf-nav {
+        display: none;
       }
       .stage-row {
         grid-template-columns: 1fr;
         gap: 6px;
+        padding: 16px 0;
       }
       .stage-time, .summary-right {
         text-align: left;
       }
-      .cover-client, .proposal-head, .closing-foot {
+      .table-scroll-hint {
+        display: block;
+      }
+      table {
+        min-width: 580px;
+        font-size: 12.5px;
+      }
+      th, td {
+        padding: 12px 12px;
+      }
+      .proposal-head {
+        padding: 22px 18px;
         flex-direction: column;
         align-items: flex-start;
+        gap: 16px;
       }
       .proposal-price-box {
         text-align: left;
       }
-      .action-bar-ref {
+      .price-total {
+        font-size: 21px;
+      }
+      .proposal-body {
+        padding: 22px 18px;
+        gap: 24px;
+      }
+      .proposal-foot-action {
+        padding: 14px 18px;
+      }
+      .btn-select-plan {
+        width: 100%;
+        padding: 11px 16px;
+        text-align: center;
+      }
+      .field input, .field textarea {
+        font-size: 16px;
+        padding: 12px 14px;
+      }
+      .opt-card {
+        padding: 14px 16px;
+      }
+      .survey-summary {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .survey-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-wa, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 13px 18px;
+      }
+      .sign-grid {
+        gap: 32px;
+        margin-top: 28px;
+      }
+      .closing-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-top: 32px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .action-bar-actions .btn-print {
         display: none;
+      }
+      .cover-footer {
+        grid-template-columns: 1fr;
+      }
+      .breakdown-item {
+        flex-direction: column;
+        gap: 4px;
       }
     }
   </style>
@@ -1546,6 +1711,7 @@
       <h2>Três propostas discriminadas por rubrica</h2>
       <p class="section-intro">Valores apresentados em <strong>Kwanzas (AOA / Kz)</strong>, separando de forma clara o desenvolvimento do portal, o registo do domínio, o alojamento, as contas de e-mail (limite máximo de 2 contas) e o suporte mensal ou anual.</p>
 
+      <div class="table-scroll-hint no-print">Deslize lateralmente para comparar as 3 propostas →</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -2009,7 +2175,7 @@
 
   <script>
     (function () {
-      const WHATSAPP_NUMBER = '351927940296';
+      const WHATSAPP_NUMBER = '244930949537';
       const CONTACT_EMAIL = 'domingosifafe@gmail.com';
 
       const PLANS = {
