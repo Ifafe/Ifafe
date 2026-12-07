@@ -12,6 +12,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { NoteModal } from './components/NoteModal';
 import { CommandPalette } from './components/CommandPalette';
 import { useLanguage } from './lib/LanguageContext';
+import { trackEvent } from './lib/analytics';
 import type { ProjectItem } from './lib/dictionaries';
 import { engineeringNotes, type EngineeringNote } from './lib/notes';
 
@@ -48,7 +49,10 @@ function App() {
   const selectProject = useCallback((project: ProjectItem | null) => {
     const id = project?.id ?? null;
     setSelectedProjectId(id);
-    if (id) setSelectedNoteId(null);
+    if (id) {
+      setSelectedNoteId(null);
+      trackEvent('project_open', { project: id });
+    }
     const url = new URL(window.location.href);
     if (id) {
       url.searchParams.set('project', id);
@@ -62,7 +66,10 @@ function App() {
   const selectNote = useCallback((note: EngineeringNote | null) => {
     const id = note?.id ?? null;
     setSelectedNoteId(id);
-    if (id) setSelectedProjectId(null);
+    if (id) {
+      setSelectedProjectId(null);
+      trackEvent('note_open', { note: id });
+    }
     const url = new URL(window.location.href);
     if (id) {
       url.searchParams.set('note', id);

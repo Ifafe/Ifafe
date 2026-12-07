@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
+import { trackEvent } from '../lib/analytics';
 
 export function Experience() {
   const { t } = useLanguage();
@@ -50,7 +51,10 @@ export function Experience() {
       <div className="mt-8 print:hidden">
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => {
+            trackEvent('resume_print', { source: 'experience' });
+            window.print();
+          }}
           className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C1C1E] dark:text-[#F4F4F2] underline decoration-zinc-400/60 dark:decoration-zinc-700 underline-offset-4 hover:decoration-[#1C1C1E] dark:hover:decoration-[#F4F4F2] transition-colors"
         >
           <span>{t.experience.saveResume}</span>

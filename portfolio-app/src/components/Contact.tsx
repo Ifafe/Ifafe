@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
+import { trackEvent } from '../lib/analytics';
 
 interface ContactProps {
   onNotify: (message: string) => void;
@@ -14,6 +15,7 @@ export function Contact({ onNotify }: ContactProps) {
     try {
       await navigator.clipboard.writeText(t.contact.email);
       setCopied(true);
+      trackEvent('email_copy', { source: 'contact' });
       onNotify(`${t.contact.copied}: ${t.contact.email}`);
       setTimeout(() => setCopied(false), 2000);
     } catch {

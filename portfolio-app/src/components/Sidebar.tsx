@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Command, Copy, Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
 import { useTheme } from '../lib/ThemeContext';
+import { trackEvent } from '../lib/analytics';
 import { HankoStamp } from './HankoStamp';
 
 function getLisbonTime() {
@@ -186,6 +187,7 @@ export function Sidebar({ activeSection, onOpenCommandPalette, onNotify }: Sideb
           type="button"
           onClick={() => {
             navigator.clipboard?.writeText(t.contact.email).catch(() => {});
+            trackEvent('email_copy', { source: 'sidebar' });
             onNotify(`${t.contact.copied}: ${t.contact.email}`);
           }}
           title={t.contact.copyEmail}

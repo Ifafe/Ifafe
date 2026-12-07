@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
 import { useTheme } from '../lib/ThemeContext';
+import { trackEvent } from '../lib/analytics';
 import type { ProjectItem } from '../lib/dictionaries';
 import { engineeringNotes, type EngineeringNote } from '../lib/notes';
 
@@ -95,6 +96,7 @@ export function CommandPalette({
         icon: Copy,
         action: () => {
           navigator.clipboard?.writeText(t.contact.email).catch(() => {});
+          trackEvent('email_copy', { source: 'command_palette' });
           onNotify(`${t.contact.copied}: ${t.contact.email}`);
           onClose();
         },
@@ -125,6 +127,7 @@ export function CommandPalette({
         label: t.commandPalette.printResume,
         icon: FileText,
         action: () => {
+          trackEvent('resume_print', { source: 'command_palette' });
           onClose();
           setTimeout(() => window.print(), 150);
         },
