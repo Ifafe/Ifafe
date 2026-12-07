@@ -317,6 +317,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
           github: 'https://github.com/Ifafe/biometricoMovel',
           image: '/images/biometrico-preview.webp',
         },
+        {
+          id: 'nail-vip-krisne',
+          title: 'NAIL VIP KRISNE',
+          subtitle: 'Atelier de Unhas em Massamá',
+          year: '2026',
+          description:
+            'Website editorial para atelier de unhas em Massamá (Sintra), com catálogo de serviços e preços, galeria interativa, opiniões de clientes, tema claro/escuro e fluxo direto de marcação.',
+          problem:
+            'O atelier precisava apresentar serviços, preços transparentes e portfólio de trabalhos com estética calma e profissional, reduzindo mensagens repetitivas antes da marcação.',
+          decisions: [
+            'Direção visual editorial em off-white quente com tipografia serifada e alternância de tema claro/escuro, alinhada à experiência presencial do atelier.',
+            'Catálogo de serviços e preços filtrável por categoria aliado a carrossel de trabalhos reais e secção de cuidados e avaliações.',
+            'Fluxo de marcação direta sempre acessível no topo e no hero, otimizado para clientes que chegam pelo telemóvel e Instagram.',
+          ],
+          outcome:
+            'Website em produção (vip-krisne.com) centralizando portfólio, preçário e marcações para clientes em Massamá e Sintra.',
+          tags: ['React', 'TypeScript', 'Tailwind CSS', 'SEO Local'],
+          link: 'https://www.vip-krisne.com/',
+          image: '/images/vipkrisne-preview.webp',
+        },
       ],
     },
     stack: {
@@ -577,6 +597,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
           tags: ['Flutter', 'Dart', 'Supabase', 'JWT', 'Material 3'],
           github: 'https://github.com/Ifafe/biometricoMovel',
           image: '/images/biometrico-preview.webp',
+        },
+        {
+          id: 'nail-vip-krisne',
+          title: 'NAIL VIP KRISNE',
+          subtitle: 'Nail Atelier in Massamá, Portugal',
+          year: '2026',
+          description:
+            'Editorial website for a nail atelier in Massamá (Sintra), featuring a services and pricing catalog, interactive work gallery, client reviews, light/dark mode, and direct appointment booking.',
+          problem:
+            'The atelier needed to showcase services, clear pricing, and real portfolio work with a calm, elevated aesthetic while cutting down repetitive pre-booking questions.',
+          decisions: [
+            'Warm editorial visual direction pairing serif headings with light/dark theme support to mirror the in-studio experience.',
+            'Filterable services and pricing catalog paired with a real-work showcase carousel, aftercare guidance, and client reviews.',
+            'Always-accessible booking flow designed for mobile visitors arriving from Instagram and local search.',
+          ],
+          outcome:
+            'Live in production (vip-krisne.com) unifying portfolio, pricing, and appointment booking for clients in Massamá and Sintra.',
+          tags: ['React', 'TypeScript', 'Tailwind CSS', 'Local SEO'],
+          link: 'https://www.vip-krisne.com/',
+          image: '/images/vipkrisne-preview.webp',
         },
       ],
     },

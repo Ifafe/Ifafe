@@ -19,6 +19,14 @@
     {
       "source": "/proposta-aebsa/",
       "destination": "/proposta-aebsa/index.html"
+    },
+    {
+      "source": "/proposta-aebsa",
+      "destination": "/proposta-aebsa/index.html"
+    },
+    {
+      "source": "/proposta-aebsa/",
+      "destination": "/proposta-aebsa/index.html"
     }
   ],
   "headers": [
